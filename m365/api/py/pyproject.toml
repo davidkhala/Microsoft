@@ -1,0 +1,30 @@
+[project]
+name = "davidkhala.microsoft.graph"
+version = "0.0.0"
+authors = [{ name = "David Liu" }]
+requires-python = ">=3.12"
+readme = "README.md"
+
+
+[project.optional-dependencies]
+api = ["davidkhala.utils[request]"]
+native = ["msgraph-sdk", "azure-identity"]
+
+[dependency-groups]
+dev = [
+    "pytest",
+]
+
+[tool.pytest.ini_options]
+addopts = "-s -v"
+
+[tool.hatch.build.targets.sdist]
+include = ["davidkhala"]
+
+[tool.hatch.build.targets.wheel]
+include = ["davidkhala"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
