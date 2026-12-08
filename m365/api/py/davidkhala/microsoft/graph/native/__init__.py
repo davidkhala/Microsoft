@@ -1,42 +1,31 @@
-from collections.abc import Sequence
 from typing import Self
 
 from azure.core.credentials import TokenCredential
 from azure.core.credentials_async import AsyncTokenCredential
-from azure.identity import ClientSecretCredential
+from davidkhala.azure.auth import from_service_principal
 from msgraph import GraphServiceClient
 
-from davidkhala.microsoft.graph import DEFAULT_SCOPE
+from davidkhala.microsoft.graph import DEFAULT_SCOPE, Graph as Base
 
 
-class Graph:
-    """Official Microsoft Graph Python SDK (`msgraph-sdk`) client wrapper."""
+class Graph(Base):
+    """Microsoft Graph Python SDK (`msgraph-sdk`) client wrapper."""
 
-    scope = DEFAULT_SCOPE
-
-    def __init__(self, tenant: str | None = None):
-        self.tenant = tenant
-        self.client: GraphServiceClient | None = None
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.client: GraphServiceClient
 
     def with_client_secret(
-        self,
-        client_id: str,
-        client_secret: str,
-        scopes: Sequence[str] | None = None,
+            self,
+            client_id: str,
+            client_secret: str,
     ) -> Self:
-        """Authenticate using `azure.identity.ClientSecretCredential`."""
-        if not self.tenant:
-            raise ValueError("tenant is required for client_secret authentication")
-
-        credential = ClientSecretCredential(self.tenant, client_id, client_secret)
-        return self.with_credential(credential, scopes=scopes)
+        credential = from_service_principal(self.tenant, client_id, client_secret)
+        return self.with_credential(credential)
 
     def with_credential(
-        self,
-        credential: TokenCredential | AsyncTokenCredential,
-        scopes: Sequence[str] | None = None,
+            self,
+            credential: TokenCredential | AsyncTokenCredential,
     ) -> Self:
-        """Authenticate using an Azure `TokenCredential` or `AsyncTokenCredential`."""
-        resolved_scopes = list(scopes) if scopes is not None else [self.scope]
-        self.client = GraphServiceClient(credentials=credential, scopes=resolved_scopes)
+        self.client = GraphServiceClient(credentials=credential, scopes=[DEFAULT_SCOPE])
         return self

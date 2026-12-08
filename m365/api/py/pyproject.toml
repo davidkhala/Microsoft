@@ -5,10 +5,10 @@ authors = [{ name = "David Liu" }]
 requires-python = ">=3.12"
 readme = "README.md"
 
+dependencies = ["davidkhala-azure"]
 
 [project.optional-dependencies]
-api = ["davidkhala.utils[request]"]
-native = ["msgraph-sdk", "azure-identity"]
+native = ["azure-identity", "msgraph-sdk"]
 
 [dependency-groups]
 dev = [

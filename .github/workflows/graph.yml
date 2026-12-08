@@ -1,0 +1,35 @@
+name: Graph API
+on:
+  workflow_dispatch:
+  push:
+
+
+jobs:
+  graph:
+    environment: sharepoint client
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@main
+      - uses: davidkhala/uv-buildpack@main
+        with:
+          working-directory: m365/api/py
+          tests: m365/api/py/tests
+          test-entry-point: pytest
+        env:
+          CLIENT_SECRET: ${{secrets.CLIENT_SECRET}}
+          TENANT_ID: ${{vars.TENANT_ID}}
+          CLIENT_ID: ${{vars.CLIENT_ID}}
+  sharepoint:
+    environment: sharepoint client
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@main
+    - uses: davidkhala/uv-buildpack@main
+      with:
+        working-directory: sharepoint/py
+        tests: sharepoint/py/tests
+        test-entry-point: pytest
+      env:
+        CLIENT_SECRET: ${{secrets.CLIENT_SECRET}}
+        TENANT_ID: ${{vars.TENANT_ID}}
+        CLIENT_ID: ${{vars.CLIENT_ID}}

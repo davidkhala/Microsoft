@@ -3,6 +3,7 @@ from collections.abc import Iterable
 from os import PathLike
 from urllib.parse import quote
 
+from davidkhala.microsoft.graph import BASE_URL
 from davidkhala.microsoft.graph.api import Graph
 from davidkhala.microsoft.graph.email import (
     ContentType,
@@ -101,8 +102,8 @@ class Email(Graph):
             save_to_sent_items=save_to_sent_items,
         )
         url = (
-            f"{self.base_url}/users/{quote(sender, safe='@')}/sendMail"
+            f"{BASE_URL}/users/{quote(sender, safe='@')}/sendMail"
             if sender
-            else f"{self.base_url}/me/sendMail"
+            else f"{BASE_URL}/me/sendMail"
         )
         return self.request(url, method="POST", json=payload)

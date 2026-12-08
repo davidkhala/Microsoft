@@ -6,9 +6,8 @@ authors = [{ name = "David Liu", email = "david-khala@hotmail.com" }]
 requires-python = ">=3.12"
 readme = "README.md"
 dependencies = [
-    "azure-identity",
     "azure-purview-catalog",
-    "davidkhala-azure",
+    "davidkhala-azure[core]",
 ]
 
 [project.optional-dependencies]
