@@ -1,6 +1,6 @@
 [project]
 name = "davidkhala.microsoft.graph"
-version = "0.0.0"
+version = "0.0.1"
 authors = [{ name = "David Liu" }]
 requires-python = ">=3.12"
 readme = "README.md"
